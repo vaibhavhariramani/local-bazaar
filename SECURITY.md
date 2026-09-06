@@ -25,7 +25,8 @@ Reporting a new vulnerability: open an issue in this repo (or the specific app's
 |---|---|---|
 | Client and Delivery repos carry no `firestore.rules` of their own | Planned | Only Admin's repo has a rules file; the other two apps depend on rules they can't see or verify. Rules should live in one place (see `docs/firebase/FIRESTORE_SECURITY.md`, planned) and be the single source of truth all three apps are built against. |
 | No custom claims — role/authorization is a client-writable `Users/{uid}.userType` field, mirrored (not independently derived) in Firestore rules | Planned | A compromised or miswritten `Users` doc currently grants privilege directly. Target: move authoritative role to Firebase custom claims, set only by a trusted Cloud Function, with `Users.userType` becoming a denormalized display copy rather than the authorization source. Tracked as part of the multi-tenancy/authorization work. |
-| Delivery app: no Firestore rules at all in its own repo | Planned | Superseded by the Firebase project migration — Delivery will adopt the shared project's rules. |
+| Delivery app: no Firestore rules at all in its own repo | Fixed | Delivery now targets the shared project (`vaibhav-s-ecommerce-app`) and its single rules file — see `docs/architecture/MULTI_TENANCY.md`. |
+| `isStaff()` grants any staff account write access to any shop's `Products`/`Bills`/`OnlineOrders`, not just their own shop's | Planned | "Staff" is currently a platform-wide trust boundary in the rules, not a per-shop one — a `SHOP_ADMIN` for one shop can technically write another shop's `Products` doc since the collection-level rule only checks `isStaff()`. `OnlineOrders` update access was tightened this pass for riders (see `ORDER_LIFECYCLE.md`) but the general staff case is unchanged. |
 
 ### Already fixed (found during audit, not newly introduced)
 
