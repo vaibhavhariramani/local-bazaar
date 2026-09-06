@@ -11,6 +11,20 @@ Admin and Client both build for web and deploy to Firebase Hosting. Delivery doe
 
 Both sites live under the shared `vaibhav-s-ecommerce-app` Firebase project. Admin's repo also still deploys to a legacy site (`vds-admin-panel`, hosting target `admin-panel` in its `firebase.json`) from an earlier iteration — not used by this pipeline, not currently worth removing since it costs nothing to leave alone.
 
+## Gotcha: a new Hosting site needs two more things before Google/Facebook/phone sign-in works on it
+
+Deploying a new Firebase Hosting site is not enough on its own for Firebase Auth's OAuth-based sign-in methods (`signInWithPopup`, phone, Facebook) to work on that domain. Found the hard way when Admin's freshly-deployed site couldn't complete Google sign-in at all (surfaced initially as a misleading "User not found" — see `SECURITY.md`'s auth findings for why that message was wrong). Two things, both project-wide (not per-app), had to be added:
+
+1. **Firebase Auth's authorized domains list** must include the new site's `.web.app` (and usually `.firebaseapp.com`) domain. This is not controlled by `firebase.json` — it's Identity Platform config, checked with:
+   ```bash
+   TOKEN=$(gcloud auth print-access-token)
+   curl -s -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: vaibhav-s-ecommerce-app" \
+     "https://identitytoolkit.googleapis.com/admin/v2/projects/vaibhav-s-ecommerce-app/config" \
+     | grep -A6 authorizedDomains
+   ```
+   and updated with a `PATCH` to the same endpoint (`updateMask=authorizedDomains`, full list in the body — it replaces, not appends). No UI exists for this in `firebase.json`/`.firebaserc`; it has to be done via this API or the Firebase Console's Authentication → Settings → Authorized domains screen.
+2. **The hosting site's `firebase.json` needs a `Cross-Origin-Opener-Policy: same-origin-allow-popups` header** on all routes, or `signInWithPopup` fails on browsers that default to a stricter COOP policy. Client's config already had this; Admin's didn't until this was diagnosed. Both apps' `firebase.json` now set it — copy that block for any future hosting site that needs popup-based sign-in.
+
 ## Running the pipeline
 
 ```bash

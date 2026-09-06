@@ -14,6 +14,10 @@ graph TD
     Shop -->|shopId, draft/published| Storefront
 ```
 
+## Shop ownership: one primary admin, optional additional admins
+
+`Shops.shopAdmin` is a single uid — the original model assumed exactly one admin per shop. Rather than migrate that field to an array platform-wide (touching every shop's data to support the, so far, one-off case of a shop needing two admins), `Shops.additionalAdmins` (an optional array, absent on every shop that predates it and defaulting to empty) was added alongside it. `isShopOwner()` in `firestore.rules` and `fetchShopId()` in the Admin app both check `shopAdmin` first (the common case, one query/comparison) and fall back to `additionalAdmins` only if that doesn't match. Every other shop is completely unaffected — this is additive, not a migration.
+
 ## Roles
 
 | Role (`UserType`) | Scope | Notes |
