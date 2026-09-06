@@ -16,6 +16,15 @@ Local merchants often have good products and no real digital presence. Quick-com
 
 Each is a real, independently-cloneable repository, wired into this master repo as a **git submodule** — see [docs/development/GIT_SUBMODULES.md](docs/development/GIT_SUBMODULES.md) before touching any app's code from inside this master repo. Submodules do not auto-sync; that document explains exactly what does and doesn't happen automatically.
 
+## Live
+
+| App | URL |
+|---|---|
+| Admin Panel | https://local-bazaar-admin-panel.web.app |
+| Client App | https://local-bazaar-shop.web.app |
+
+Delivery has no web build — see [docs/deployment/WEB.md](docs/deployment/WEB.md) for why, and for the `scripts/deploy-web.sh` pipeline that builds and deploys the two web apps above.
+
 ## Architecture at a glance
 
 ```mermaid
@@ -34,7 +43,7 @@ graph TD
     FB --> Fns[Cloud Functions]
 ```
 
-All three apps target one Firebase project. As of this writing, the Delivery app is being migrated onto it — see [docs/architecture/CURRENT_ARCHITECTURE.md](docs/architecture/CURRENT_ARCHITECTURE.md) for the as-found state and [docs/firebase/FIREBASE_SETUP.md](docs/firebase/FIREBASE_SETUP.md) for the target setup.
+All three apps target one Firebase project — the Delivery app was migrated onto it (it previously ran on a separate project entirely). See [docs/architecture/CURRENT_ARCHITECTURE.md](docs/architecture/CURRENT_ARCHITECTURE.md) for the full audit history.
 
 ## Documentation
 
@@ -70,16 +79,17 @@ This repository is under active restructuring. `docs/architecture/CURRENT_ARCHIT
 
 1. ~~Repository + architecture audit~~
 2. ~~Git submodule setup~~
-3. Firebase project consolidation (Delivery app onto the shared project) + data model docs
-4. Admin panel UX redesign
-5. Client app UX redesign
-6. Delivery app rewrite (GetX architecture, FCM, pickup/delivery flow, earnings, profile)
+3. ~~Firebase project consolidation (Delivery app onto the shared project)~~
+4. Admin panel UX redesign (dashboard, product management, orders/billing/customers, Team & Permissions done; Storefront's sub-screens, Settings deeper polish still open)
+5. Client app UX redesign (Blinkit-style patterns; persistent mini-cart bar done; categories/search/checkout polish still open)
+6. ~~Delivery app rewrite (GetX architecture, FCM, pickup/delivery flow, earnings, profile)~~
 7. Performance optimization
 8. Security hardening (Firestore rules, secret remediation)
 9. Documentation completion
 10. Landing page
 11. Blog series
 12. Testing and validation
+13. ~~Web deployment pipeline (Admin + Client → Firebase Hosting)~~
 
 ## License
 
