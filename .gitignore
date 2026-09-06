@@ -1,0 +1,16 @@
+# Local planning/scratch files — not part of the published repo
+design.md
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.iml
+
+# Never commit secrets
+*.env
+.env.*
+service-account*.json

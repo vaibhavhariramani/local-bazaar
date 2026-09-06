@@ -1,0 +1,11 @@
+Copyright (c) 2026 Vaibhav Hariramani. All rights reserved.
+
+This repository and its contents (documentation, scripts, landing page, and
+blog content) are proprietary. No license is granted to copy, modify,
+distribute, or use this software or its documentation without prior written
+permission from the copyright holder.
+
+The three applications referenced as git submodules in this repository
+(Multi-Store-Admin-Panel, Multi-Store-Client-App, Multi-Store-Delivery-App)
+are separate repositories and may carry their own license terms — see each
+submodule's own repository for details.
