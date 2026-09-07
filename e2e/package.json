@@ -1,0 +1,15 @@
+{
+  "name": "local-bazaar-e2e",
+  "version": "1.0.0",
+  "description": "Playwright end-to-end tests for Local Bazaar's Admin, Client, and Delivery web builds",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
