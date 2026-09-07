@@ -55,7 +55,9 @@ All three apps target one Firebase project — the Delivery app was migrated ont
 - [docs/deployment/](docs/deployment/) — Android/iOS/Web/Firebase deployment
 - [SECURITY.md](SECURITY.md) — security audit findings and remediation status
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute across the master repo and submodules
-- [blog/](blog/) — engineering write-ups on how this is built
+- [blog/](blog/) — engineering write-ups on how this is built (also published at [/blogs](landing-page/blogs/) on the landing page)
+- [landing-page/](landing-page/) — the public marketing site
+- [e2e/](e2e/) — Playwright end-to-end tests against the deployed web apps
 
 ## Getting started
 
@@ -87,9 +89,9 @@ This repository is under active restructuring. `docs/architecture/CURRENT_ARCHIT
 7. Performance optimization
 8. Security hardening (Firestore rules, secret remediation)
 9. Documentation completion
-10. Landing page
-11. Blog series (3 posts published: Shopify/Admin, Blinkit/Client, Uber Eats geolocation/Delivery — see [blog/](blog/))
-12. Testing and validation
+10. ~~Landing page~~ (hero, how-it-works, merchant/customer/rider sections, blog at `/blogs` — see [landing-page/](landing-page/))
+11. ~~Blog series~~ (3 posts published: Shopify/Admin, Blinkit/Client, Uber Eats geolocation/Delivery — see [blog/](blog/))
+12. Testing and validation (Playwright e2e suite covers boot/render/console-errors/responsive/visual-regression for all 3 web apps — see [e2e/](e2e/); authenticated flows still need manual coverage or real test credentials)
 13. ~~Web deployment pipeline (Admin + Client + Delivery → Firebase Hosting)~~
 
 ## License
