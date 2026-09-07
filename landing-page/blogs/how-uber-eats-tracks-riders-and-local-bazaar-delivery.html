@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Uber Eats Tracks Riders — And How We Built the Same Thing Into Local Bazaar's Delivery App — Local Bazaar Blog</title>
+<meta name="description" content="The interesting engineering in a delivery app isn't the map — it's making sure two riders can't claim the same delivery, and a rider three cities away can't accept an order they'll never reach. Here's the throttled location writes and the radius-gated, race-safe dispatch Cloud Function behind it.">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Local <span>Bazaar</span></a>
+    <ul class="nav-links">
+      <li><a href="../#how-it-works">How it works</a></li>
+      <li><a href="../#merchants">Merchants</a></li>
+      <li><a href="../#customers">Customers</a></li>
+      <li><a href="../#riders">Riders</a></li>
+      <li><a href="./" aria-current="page">Blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="post-header">
+  <div class="wrap">
+    <a class="post-eyebrow-link" href="./">← Blog</a>
+    <h1>How Uber Eats Tracks Riders — And How We Built the Same Thing Into Local Bazaar's Delivery App</h1>
+  </div>
+</header>
+
+<article class="article">
+<p>The part of Uber Eats that feels like magic is the live dot moving toward your door. Under that dot is a much less glamorous problem: how do you know, at any moment, which of your riders is close enough to a given restaurant to actually take the order — without asking every rider's phone to scream its GPS position at your servers every second, which would be slow, expensive, and drain every rider's battery in an hour? <a href="https://github.com/vaibhavhariramani/local-bazaar/blob/main/Multi-Store-Delivery-App">Multi-Store-Delivery-App</a> has a genuinely working answer to that question, and it's smaller and more deliberate than it looks from the outside.</p>
+<h2>The rider side: write less, not more</h2>
+<p>The naive version of rider tracking is "stream GPS, write every point to the database." That's wrong on purpose to avoid: it costs battery, it costs Firestore writes, and most of those points are useless — a rider standing still generates the same volume of noise as one actually moving toward a pickup.</p>
+<p><a href="https://github.com/vaibhavhariramani/delivery-app-using-flutter/blob/getx-architecture/lib/services/rider_service.dart">RiderService</a> writes location under two conditions only: the rider has moved at least a configured minimum distance (enforced by <code>Geolocator</code>'s own <code>distanceFilter</code>, so the OS throttles callbacks before our code even sees them), or a maximum interval has elapsed with no movement, so a stationary rider's "last seen" timestamp doesn't go stale forever:</p>
+<pre><code class="language-dart">_positionSub = Geolocator.getPositionStream(
+  locationSettings: LocationSettings(
+    accuracy: LocationAccuracy.high,
+    distanceFilter: AppConstants.locationMinMovementMeters,
+  ),
+).listen((position) =&gt; _writeLocation(rider.uid, position, isOnline: true));
+</code></pre>
+<p>That's the entire "how do we know where the rider is" mechanism: no background isolate, no native background-location service — foreground GPS while the app is open, throttled by distance and time. It's simpler than Uber Eats' actual infrastructure, and it's simple on purpose: a rider's location only needs to be fresh enough to answer "is this rider close enough to accept this delivery," not fresh enough to animate a dot at 60fps.</p>
+<h2>The part that actually matters: who's allowed to accept a delivery</h2>
+<p>Here's the piece that separates "we show a map" from "we built a dispatch system": when an order is ready for pickup, which rider gets to claim it, and how do you stop two riders from claiming the same order at the same instant?</p>
+<p>That logic doesn't live on the rider's phone — it can't, because a modified client could just lie about its own distance. It lives server-side, in a Cloud Function called <code>acceptDelivery</code> (<a href="https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App/blob/getx-architecture/functions/index.js">functions/index.js</a>), and the sequence is exactly what you'd want a delivery platform to enforce:</p>
+<ol>
+<li>Confirm the caller is actually signed in as a rider.</li>
+<li>Read that rider's last known location from Firestore — no location on file means the request is rejected outright, not treated as "could be anywhere."</li>
+<li>Confirm the order is actually unclaimed and ready for pickup.</li>
+<li>Compute real haversine (great-circle) distance from rider to shop — not a flat-earth approximation, because that under- or over-counts distance depending on latitude.</li>
+<li>Reject if the rider is outside the delivery radius (50km platform-wide by default).</li>
+<li>Assign the order <strong>inside a Firestore transaction that re-reads the order's claim status at write time</strong> — so if two riders tap "Accept" within milliseconds of each other, exactly one wins and the other gets a clear "already claimed" error instead of a silent data race.</li>
+</ol>
+<p>Firestore's security-rules language can't do this itself — it has <code>sqrt</code>, <code>pow</code>, <code>abs</code>, but no <code>sin</code>/<code>cos</code>/<code>atan2</code>, so a real haversine calculation isn't expressible as a rule. That's precisely why this lives in a Cloud Function with the Admin SDK: it's the one place a client — modified, reverse-engineered, or just buggy — cannot skip the distance check the way it could if "accept" were a direct Firestore write gated only by a rule. The full reasoning, including how a stale rider location or an offline rider mid-delivery is handled, is written up in <a href="https://github.com/vaibhavhariramani/local-bazaar/blob/main/docs/architecture/DELIVERY_RADIUS.md">docs/architecture/DELIVERY_RADIUS.md</a>.</p>
+<h2>Push, not poll</h2>
+<p>The other half of "how does a rider even know work exists" is a Firestore trigger, <code>notifyNearbyRidersOnReadyForPickup</code>, that fires the moment an order flips to <code>ready_for_pickup</code>: it runs the same haversine check against every currently-online rider and sends an FCM push to whichever ones are in range. On the rider's phone, that arrives through the same <code>RiderService</code>, which also handles the case where the app is open in the foreground — FCM doesn't auto-show a banner while the app is active, so a small in-app snackbar covers that gap instead of leaving an online rider unaware that new work just appeared.</p>
+<h2>What this isn't, and why that's fine</h2>
+<p>This is not Uber's actual routing engine — there's no ETA prediction, no multi-stop batching, no dynamic re-routing around traffic. What it is: a correct, race-safe, radius-gated dispatch system built on tools a small team can actually run — Firestore, Cloud Functions, FCM — instead of a custom geospatial backend. The interesting engineering in a delivery app isn't the map; it's making sure two riders can't both get paid for the same delivery, and that a rider three cities away can't accept an order at a shop they'll never reach. That's the part we actually built, and it's server-enforced, not just UI-enforced — which is the difference that matters.</p>
+</article>
+
+<div class="post-nav-back wrap">
+  <a href="./">← Back to all posts</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Local Bazaar</span>
+    <ul class="foot-links">
+      <li><a href="https://github.com/vaibhavhariramani/local-bazaar">GitHub</a></li>
+      <li><a href="./">Blog</a></li>
+      <li><a href="../">Home</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

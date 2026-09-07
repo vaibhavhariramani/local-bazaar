@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Blinkit Works — And How Local Bazaar's Client App Connects You to Merchants Near You — Local Bazaar Blog</title>
+<meta name="description" content="Quick-commerce apps decide what you're even allowed to see before you start browsing, based on where you're standing. Here's the real Haversine proximity filtering, per-shop order splitting, and the mini-cart bar behind Local Bazaar's client app.">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Local <span>Bazaar</span></a>
+    <ul class="nav-links">
+      <li><a href="../#how-it-works">How it works</a></li>
+      <li><a href="../#merchants">Merchants</a></li>
+      <li><a href="../#customers">Customers</a></li>
+      <li><a href="../#riders">Riders</a></li>
+      <li><a href="./" aria-current="page">Blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="post-header">
+  <div class="wrap">
+    <a class="post-eyebrow-link" href="./">← Blog</a>
+    <h1>How Blinkit Works — And How Local Bazaar's Client App Connects You to Merchants Near You</h1>
+  </div>
+</header>
+
+<article class="article">
+<p>Blinkit's whole pitch is one sentence: show me what's near me, right now, and let me get it fast. That sounds simple, but it rests on a specific piece of engineering most shopping apps don't bother with — the app has to know where <em>you</em> are, know where every store <em>is</em>, and only ever show you the ones close enough to matter. Everything else — the sticky cart bar, the category grid, the search box — is decoration on top of that one idea. <a href="https://github.com/vaibhavhariramani/local-bazaar/blob/main/Multi-Store-Client-App">Multi-Store-Client-App</a> is built around the same idea, for the same reason: Local Bazaar only makes sense if what you see is actually near you.</p>
+<h2>The part that actually matters: proximity, not a product catalog</h2>
+<p>A generic ecommerce app shows you its whole catalog and lets you filter. A quick-commerce app inverts that — it decides what's even eligible to show you <em>before</em> you start browsing, based on where you're standing. That's the real architectural difference, and it's not a UI choice, it's a data-fetching one: the query has to run against your location first.</p>
+<p>In our code, that's <a href="https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase/blob/getx_Architecture/lib/services/data_service.dart">DataService.getAllNerbyShops()</a> — it pulls shop documents, then computes real distance from the customer's saved address (or live GPS) to every shop using <code>Geolocator.distanceBetween</code>, and keeps only what's within a configured radius:</p>
+<pre><code class="language-dart">final List&lt;Shop&gt; nearby =
+    _withinRadius(listOfShops, originLat, originLng, _nearbyRadiusKm);
+</code></pre>
+<p>This is honest, not dressed up: the filtering happens client-side in Dart after fetching, not as a geo-indexed Firestore query (no geohashing). For a platform at this scale that's a completely reasonable tradeoff — it's real proximity math, computed correctly, just not the geo-sharded query you'd eventually want at Blinkit's actual scale. There's also a sane fallback: if literally nothing is within radius (say, you're testing from a city with no seeded shops yet), it falls back to a hardcoded region rather than showing an empty screen and calling it done.</p>
+<h2>Cart behavior that respects the "local store" model</h2>
+<p>Here's a detail that's easy to get wrong: what happens when a customer's cart has items from two different shops? Blinkit-style apps generally don't let you check out across stores in one order, because fulfillment is per-store — one store, one pick, one delivery. Our <a href="https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase/blob/getx_Architecture/lib/app/modules/cart/controllers/cart_controller.dart">CartController.placeOrder()</a> handles this by grouping cart items by <code>shopId</code> and writing <strong>one order per shop</strong>, even if it came from a single checkout tap:</p>
+<pre><code class="language-dart">// a cart spanning multiple shops is split into one order per shop
+// because the admin panel scopes order queries to shopId
+</code></pre>
+<p>That's not an edge case we patched around — it falls directly out of how the Admin Panel is built (orders are scoped per shop, see the Shopify article), so the Client App has to respect that boundary at checkout time, not pretend a single order can belong to two merchants at once.</p>
+<p>The persistent mini-cart — the "N items · ₹total → View cart" pill that sits above the bottom nav — is the other half of the Blinkit-style pattern: it's meant to be always visible while you're browsing, so adding to cart never interrupts what you're doing. It's a real, working widget (<a href="https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase/blob/getx_Architecture/lib/widgets/mini_cart_bar.dart">mini_cart_bar.dart</a>), reactive to cart state, shown on Home/Categories/Search.</p>
+<h2>What's real versus what's still simple</h2>
+<p>In the interest of not overselling this: search is client-side substring filtering over whatever's already loaded, debounced, with recent searches remembered — it's real and it works, but it's not a search index, and the code says so in its own comments. Checkout is cash-on-delivery only; there's no payment gateway wired in yet. Order tracking, though, is genuinely live — the orders screen listens to a Firestore snapshot stream filtered by the customer's own uid, so status changes made from the Admin Panel (see the delivery-assignment flow) show up on the customer's screen without a refresh.</p>
+<p>None of this needs to be Blinkit's actual engineering — geohash-sharded proximity queries, dark-store inventory, ten-minute delivery SLAs. What it needs to prove is the one idea that makes local commerce work in an app: don't show a customer the internet's catalog, show them what's actually close enough to buy from. That's the part we built for real, and it's the part everything else in this app is downstream of.</p>
+</article>
+
+<div class="post-nav-back wrap">
+  <a href="./">← Back to all posts</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Local Bazaar</span>
+    <ul class="foot-links">
+      <li><a href="https://github.com/vaibhavhariramani/local-bazaar">GitHub</a></li>
+      <li><a href="./">Blog</a></li>
+      <li><a href="../">Home</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

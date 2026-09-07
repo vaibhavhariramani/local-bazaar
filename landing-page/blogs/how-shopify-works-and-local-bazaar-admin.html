@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Shopify Works — And How I Built Local Bazaar Admin to Take a Local Business Online — Local Bazaar Blog</title>
+<meta name="description" content="A merchant doesn't need a generic ecommerce app — they need a storefront and a way to run the business behind it. Here's how Shopify's three-layer shape (multi-tenancy, storefront rendering, operations dashboard) maps onto Local Bazaar Admin's real draft/publish pipeline.">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Local <span>Bazaar</span></a>
+    <ul class="nav-links">
+      <li><a href="../#how-it-works">How it works</a></li>
+      <li><a href="../#merchants">Merchants</a></li>
+      <li><a href="../#customers">Customers</a></li>
+      <li><a href="../#riders">Riders</a></li>
+      <li><a href="./" aria-current="page">Blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="post-header">
+  <div class="wrap">
+    <a class="post-eyebrow-link" href="./">← Blog</a>
+    <h1>How Shopify Works — And How I Built Local Bazaar Admin to Take a Local Business Online</h1>
+  </div>
+</header>
+
+<article class="article">
+<p>A neighborhood grocer or a small bakery doesn't need "an app." They need a way to say: here's what I sell, here's what I have in stock, here's how you order it, and here's how I get paid — without hiring a developer to build any of that. That's the actual problem Shopify solved for millions of small merchants, and it's the same problem <a href="https://github.com/vaibhavhariramani/local-bazaar/blob/main/Multi-Store-Admin-Panel">Multi-Store-Admin-Panel</a> solves for the merchant side of Local Bazaar.</p>
+<h2>What Shopify actually is, underneath the marketing</h2>
+<p>Strip away the marketing language and Shopify is three things stacked on top of each other:</p>
+<ol>
+<li><strong>A multi-tenant data layer.</strong> Millions of merchants, one platform, each merchant's products/orders/customers completely isolated from every other merchant's, even though it's all sitting in shared infrastructure.</li>
+<li><strong>A storefront rendering engine.</strong> A merchant picks a theme, drops sections onto a page (hero banner, featured products, collection grid), and Shopify renders that as a real public website — without the merchant touching HTML.</li>
+<li><strong>An operations dashboard.</strong> Behind that public storefront is a private admin surface where the merchant manages inventory, watches orders come in, and changes prices — and none of that private surface is visible to a shopper.</li>
+</ol>
+<p>The trick that makes it all work is that #2 and #3 are separate views over the <em>same</em> underlying data, and #2 only ever shows what the merchant has explicitly published. That separation is what lets a merchant redesign their storefront without breaking their live store while they do it.</p>
+<h2>The same three things, in our code</h2>
+<p>Local Bazaar Admin is that same shape, built with Flutter/GetX against Firebase instead of Shopify's Ruby stack. Concretely:</p>
+<p><strong>Multi-tenancy.</strong> Every shop-owned Firestore document — products, orders, bills — carries a <code>shopId</code>. There's no per-merchant database; isolation is a query filter (<code>where('shopId', isEqualTo: shopId)</code>), not a separate schema. It's a deliberate choice, not an oversight — see <a href="https://github.com/vaibhavhariramani/local-bazaar/blob/main/docs/architecture/MULTI_TENANCY.md">docs/architecture/MULTI_TENANCY.md</a> for why a flat-with-tenant-key model was judged good enough without the operational cost of per-tenant databases.</p>
+<p><strong>The storefront engine is a real draft/publish pipeline</strong>, not a settings form. <a href="https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App/blob/getx-architecture/lib/services/storefront_service.dart">StorefrontService</a> reads and writes two separate Firestore documents per shop — <code>Shops/{shopId}/Storefront/draft</code> and <code>.../published</code> — and a merchant can edit branding, theme colors, button styles, fonts, banners, and page sections freely in the draft without any customer seeing a thing:</p>
+<pre><code class="language-dart">Future&lt;bool&gt; publish(String shopId) async {
+  final draftSnap = await _storefrontDoc(shopId, 'draft').get();
+  // ...snapshots draft onto `published` — the Client App only ever
+  // reads `published`, so nothing goes live until this runs.
+}
+</code></pre>
+<p>That one line — Client App only reads <code>published</code> — is the whole trick Shopify's theme editor relies on too. <a href="https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App/blob/getx-architecture/lib/models/storefront/storefront_config.dart">StorefrontConfig</a> models the theme itself: primary/secondary/accent colors, a closed list of button styles (<code>rounded</code>/<code>pill</code>/<code>square</code>) and font families, so the Client App only ever has to render known values instead of parsing arbitrary CSS. There's a real theme editor here (<code>storefront_appearance_view.dart</code>, <code>storefront_banners_view.dart</code>, <code>storefront_navigation_view.dart</code>, <code>storefront_pages_view.dart</code>), a live preview (<code>storefront_preview_view.dart</code>), and a store-code system (<code>storefront_service.dart</code>'s <code>reservedStoreCodes</code> list and <code>_storeCodePattern</code>) so each merchant gets a clean, unique, URL-safe slug for their storefront — the same idea as <code>yourstore.myshopify.com</code>, just simpler.</p>
+<p><strong>The operations dashboard</strong> is everything else in the app: product management, the orders table, billing, a customer list, and a Team &amp; Permissions screen so a shop owner can bring on staff without handing over their own login. None of it is visible outside the admin app; the storefront a customer sees is served entirely from the Client App reading <code>published</code> data.</p>
+<h2>What's genuinely different from Shopify — on purpose</h2>
+<p>Shopify is a platform for <em>any</em> kind of store, sold on top of generic ecommerce. Local Bazaar Admin is narrower by design: it assumes the merchant is a <em>local</em> business — a shop with a physical address, opening hours, and a delivery radius — because the other two apps in this system (Client, Delivery) are built around "what's near me right now," not "browse the internet's catalog." A merchant here isn't just getting a storefront; they're becoming discoverable to customers standing a few streets away, and getting a rider network to actually reach them. That's the "make your offline business online" part — the storefront is necessary but not the whole point.</p>
+<p>It's also honest about what it isn't yet. There's no payments platform, no app marketplace, no theme marketplace — this is one theme, configurable, not an ecosystem of installable themes. The <a href="https://github.com/vaibhavhariramani/local-bazaar/blob/main/README.md">README's roadmap</a> tracks what's shipped versus still open; the storefront's sub-screens and deeper settings polish are explicitly still in progress. The goal was never to out-build Shopify. It was to take the one idea that actually matters for a corner-shop owner — <em>turn what you already sell into something people can find and order online</em> — and build exactly that, without the years of surface area Shopify has that a local merchant will never touch.</p>
+</article>
+
+<div class="post-nav-back wrap">
+  <a href="./">← Back to all posts</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Local Bazaar</span>
+    <ul class="foot-links">
+      <li><a href="https://github.com/vaibhavhariramani/local-bazaar">GitHub</a></li>
+      <li><a href="./">Blog</a></li>
+      <li><a href="../">Home</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

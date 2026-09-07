@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Local Bazaar</title>
+<meta name="description" content="Engineering write-ups on how Local Bazaar's admin, customer, and delivery apps actually work.">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Local <span>Bazaar</span></a>
+    <ul class="nav-links">
+      <li><a href="../#how-it-works">How it works</a></li>
+      <li><a href="../#merchants">Merchants</a></li>
+      <li><a href="../#customers">Customers</a></li>
+      <li><a href="../#riders">Riders</a></li>
+      <li><a href="./" aria-current="page">Blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>The <em>engineering</em> blog.</h1>
+    <p class="lede">How Local Bazaar's three apps actually work, and how they compare to the platforms that inspired them — Shopify, Blinkit, Uber Eats. Grounded in the real code, not marketing copy.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <ul class="post-list">
+      <li>
+        <a class="post-item" href="how-shopify-works-and-local-bazaar-admin.html">
+          <p class="post-eyebrow">Merchant platform</p>
+          <h2 class="post-item-title">How Shopify Works — And How I Built Local Bazaar Admin to Take a Local Business Online</h2>
+          <p class="post-item-summary">A merchant doesn't need a generic ecommerce app — they need a storefront and a way to run the business behind it. Here's how Shopify's three-layer shape (multi-tenancy, storefront rendering, operations dashboard) maps onto Local Bazaar Admin's real draft/publish pipeline.</p>
+        </a>
+      </li>
+      <li>
+        <a class="post-item" href="how-blinkit-works-and-local-bazaar-client.html">
+          <p class="post-eyebrow">Customer app</p>
+          <h2 class="post-item-title">How Blinkit Works — And How Local Bazaar's Client App Connects You to Merchants Near You</h2>
+          <p class="post-item-summary">Quick-commerce apps decide what you're even allowed to see before you start browsing, based on where you're standing. Here's the real Haversine proximity filtering, per-shop order splitting, and the mini-cart bar behind Local Bazaar's client app.</p>
+        </a>
+      </li>
+      <li>
+        <a class="post-item" href="how-uber-eats-tracks-riders-and-local-bazaar-delivery.html">
+          <p class="post-eyebrow">Delivery app</p>
+          <h2 class="post-item-title">How Uber Eats Tracks Riders — And How We Built the Same Thing Into Local Bazaar's Delivery App</h2>
+          <p class="post-item-summary">The interesting engineering in a delivery app isn't the map — it's making sure two riders can't claim the same delivery, and a rider three cities away can't accept an order they'll never reach. Here's the throttled location writes and the radius-gated, race-safe dispatch Cloud Function behind it.</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Local Bazaar</span>
+    <ul class="foot-links">
+      <li><a href="https://github.com/vaibhavhariramani/local-bazaar">GitHub</a></li>
+      <li><a href="../">Home</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
