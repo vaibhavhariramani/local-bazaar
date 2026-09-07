@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Build, smoke-test, and deploy Local Bazaar's web-capable apps to Firebase
-# Hosting. Delivery is intentionally excluded — it has no Flutter web
-# platform support (it's a mobile-only rider-tracking app; continuous GPS
-# doesn't translate to a browser tab). See
-# docs/architecture/CURRENT_ARCHITECTURE.md.
+# Hosting. Delivery is included with a caveat: it's still primarily a
+# mobile rider-tracking app, and location tracking on web only runs in the
+# foreground (no native background-location service exists for a browser
+# tab) — see docs/deployment/WEB.md. The Delivery hosting site
+# (`local-bazaar-delivery`) must exist in the Firebase project before its
+# deploy step will succeed (`firebase hosting:sites:create
+# local-bazaar-delivery`) — not created by this script.
 #
 # Usage:
-#   ./scripts/deploy-web.sh              # build + smoke test + deploy both apps
+#   ./scripts/deploy-web.sh              # build + smoke test + deploy all apps
 #   ./scripts/deploy-web.sh --build-only # build + smoke test, skip deploy
 #
 # Requires: flutter on PATH, firebase-tools logged in with hosting:write
@@ -24,6 +27,7 @@ fi
 APPS=(
   "Multi-Store-Admin-Panel|Admin Panel|local-bazaar-admin|https://local-bazaar-admin-panel.web.app"
   "Multi-Store-Client-App|Client App|client-app|https://local-bazaar-shop.web.app"
+  "Multi-Store-Delivery-App|Delivery App|local-bazaar-delivery|https://local-bazaar-delivery.web.app"
 )
 
 build_app() {

@@ -1,6 +1,8 @@
 # Web Deployment
 
-Admin and Client both build for web and deploy to Firebase Hosting. Delivery does not — it has no Flutter web platform support, deliberately. It's a mobile-only rider-tracking app (continuous GPS, background location) that doesn't translate to a browser tab, so no web build was ever added for it. See `docs/architecture/CURRENT_ARCHITECTURE.md`.
+Admin, Client, and Delivery all build for web and deploy to Firebase Hosting.
+
+Delivery's web build is a deliberate exception to how it was originally scoped — it's still primarily a mobile rider app, and there's a real functional gap on web: `RiderService`'s location tracking (`Multi-Store-Delivery-App/lib/services/rider_service.dart`) only runs while the tab is open and foregrounded, because there's no browser equivalent of native background location. `flutter build web` succeeds and the app is fully usable — sign-in, going online, accepting/completing deliveries — but a rider who backgrounds the tab stops updating their live location until they return to it. Good enough for testing and desktop/dispatcher use; not a replacement for the native apps for a rider actually on the road.
 
 ## Live URLs
 
@@ -8,6 +10,7 @@ Admin and Client both build for web and deploy to Firebase Hosting. Delivery doe
 |---|---|---|
 | Admin Panel | https://local-bazaar-admin-panel.web.app | `local-bazaar-admin-panel` |
 | Client App | https://local-bazaar-shop.web.app | `local-bazaar-shop` |
+| Delivery App | https://local-bazaar-delivery.web.app (**Status: Planned** — hosting site not yet created in the Firebase project) | `local-bazaar-delivery` |
 
 Both sites live under the shared `vaibhav-s-ecommerce-app` Firebase project. Admin's repo also still deploys to a legacy site (`vds-admin-panel`, hosting target `admin-panel` in its `firebase.json`) from an earlier iteration — not used by this pipeline, not currently worth removing since it costs nothing to leave alone.
 
@@ -34,9 +37,9 @@ Deploying a new Firebase Hosting site is not enough on its own for Firebase Auth
 
 Requires `flutter` on `PATH` and `firebase-tools` logged in (`firebase login`) with hosting write access to `vaibhav-s-ecommerce-app`. The script:
 
-1. `flutter pub get` + `flutter build web --release` for Admin, then Client.
+1. `flutter pub get` + `flutter build web --release` for Admin, then Client, then Delivery.
 2. Smoke-tests each build: confirms `build/web/index.html` exists and the Flutter web runtime (`main.dart.js`/`flutter.js`) was actually produced, not just that the command exited zero.
-3. `firebase deploy --only hosting:<target>` for each, using the hosting target names already defined in each app's own `firebase.json`/`.firebaserc` (`local-bazaar-admin` for Admin, `client-app` for Client).
+3. `firebase deploy --only hosting:<target>` for each, using the hosting target names already defined in each app's own `firebase.json`/`.firebaserc` (`local-bazaar-admin` for Admin, `client-app` for Client, `local-bazaar-delivery` for Delivery). Delivery's deploy step will fail until its Hosting site is created in the Firebase project (`firebase hosting:sites:create local-bazaar-delivery`) — a one-time, project-affecting setup step this script doesn't do for you.
 
 This is a local script, not a GitHub Actions workflow — running it deploys immediately from whatever's currently checked out. **Status: Planned** — a CI-triggered version would need a Firebase service account key stored as a repo secret (`FIREBASE_TOKEN` or workload identity federation), which hasn't been set up; someone with access to the Firebase project needs to generate and add that credential before this can run unattended in CI. Until then, run it locally when you're ready to publish a build.
 
