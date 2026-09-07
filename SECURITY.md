@@ -37,6 +37,12 @@ Reporting a new vulnerability: open an issue in this repo (or the specific app's
 | Firebase Auth's authorized domains list never had Admin's deployed Hosting domain (`local-bazaar-admin-panel.web.app`) added | Fixed | Checked/updated via the Identity Platform Admin API (no `firebase.json` control for this) — see `docs/deployment/WEB.md`'s "Gotcha" section. This alone would block every OAuth-based sign-in method on that domain, independent of the app-level bug above. |
 | Admin's Hosting config was missing the `Cross-Origin-Opener-Policy: same-origin-allow-popups` header `signInWithPopup` needs on browsers with a strict default COOP policy | Fixed | Client's config already had this; Admin's didn't. Added to both of Admin's hosting targets. |
 
+### Data integrity (found and fixed while debugging a live blank-orders-table report, 2026-09-07)
+
+| Finding | Status | Notes |
+|---|---|---|
+| `Orders.fromJson()` assigned Firestore's `total` field (an `integerValue`, which deserializes to a Dart `int`) directly into a `double?` field, throwing a runtime `TypeError` on every real order | Fixed | The throw happened inside `fetchOnlineOrdersUsingShopId()`'s per-document loop, which only had an *outer* try/catch — so the exception silently discarded the entire orders list after the first document, not just the malformed one. The Online Orders table was blank for every shop, not a data-scoping bug. Fixed by parsing as `(data['total'] as num?)?.toDouble()` (accepts either `int` or `double`) and wrapping each `Orders.fromJson()` call in its own try/catch, so one bad document can never again take down the whole list. This is the general risk pattern worth remembering when adding any new Firestore-backed list: a single unguarded cast inside a shared loop has blast radius far beyond the one bad document. |
+
 ### Already fixed (found during audit, not newly introduced)
 
 - Admin's invitation-email flow previously had a bearer token and sender address hardcoded into the compiled Flutter Web bundle. This has already been moved server-side into a Cloud Function using Secret Manager (`defineSecret`) — confirmed by reading `functions/index.js` and the code comment documenting the change. No further action needed here; noted as the pattern to replicate for the other findings above.
