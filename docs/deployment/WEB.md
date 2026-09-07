@@ -10,7 +10,7 @@ Delivery's web build is a deliberate exception to how it was originally scoped �
 |---|---|---|
 | Admin Panel | https://local-bazaar-admin-panel.web.app | `local-bazaar-admin-panel` |
 | Client App | https://local-bazaar-shop.web.app | `local-bazaar-shop` |
-| Delivery App | https://local-bazaar-delivery.web.app (**Status: Planned** — hosting site not yet created in the Firebase project) | `local-bazaar-delivery` |
+| Delivery App | https://local-bazaar-delivery.web.app | `local-bazaar-delivery` |
 
 Both sites live under the shared `vaibhav-s-ecommerce-app` Firebase project. Admin's repo also still deploys to a legacy site (`vds-admin-panel`, hosting target `admin-panel` in its `firebase.json`) from an earlier iteration — not used by this pipeline, not currently worth removing since it costs nothing to leave alone.
 
@@ -39,7 +39,7 @@ Requires `flutter` on `PATH` and `firebase-tools` logged in (`firebase login`) w
 
 1. `flutter pub get` + `flutter build web --release` for Admin, then Client, then Delivery.
 2. Smoke-tests each build: confirms `build/web/index.html` exists and the Flutter web runtime (`main.dart.js`/`flutter.js`) was actually produced, not just that the command exited zero.
-3. `firebase deploy --only hosting:<target>` for each, using the hosting target names already defined in each app's own `firebase.json`/`.firebaserc` (`local-bazaar-admin` for Admin, `client-app` for Client, `local-bazaar-delivery` for Delivery). Delivery's deploy step will fail until its Hosting site is created in the Firebase project (`firebase hosting:sites:create local-bazaar-delivery`) — a one-time, project-affecting setup step this script doesn't do for you.
+3. `firebase deploy --only hosting:<target>` for each, using the hosting target names already defined in each app's own `firebase.json`/`.firebaserc` (`local-bazaar-admin` for Admin, `client-app` for Client, `local-bazaar-delivery` for Delivery).
 
 This is a local script, not a GitHub Actions workflow — running it deploys immediately from whatever's currently checked out. **Status: Planned** — a CI-triggered version would need a Firebase service account key stored as a repo secret (`FIREBASE_TOKEN` or workload identity federation), which hasn't been set up; someone with access to the Firebase project needs to generate and add that credential before this can run unattended in CI. Until then, run it locally when you're ready to publish a build.
 

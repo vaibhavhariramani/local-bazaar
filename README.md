@@ -22,7 +22,7 @@ Each is a real, independently-cloneable repository, wired into this master repo 
 |---|---|
 | Admin Panel | https://local-bazaar-admin-panel.web.app |
 | Client App | https://local-bazaar-shop.web.app |
-| Delivery App | https://local-bazaar-delivery.web.app (**Status: Planned** — builds locally, not yet deployed) |
+| Delivery App | https://local-bazaar-delivery.web.app |
 
 Delivery's web build exists mainly for testing and desktop/dispatcher use — live GPS tracking only runs while the browser tab is foregrounded, since there's no background-location equivalent on web. See [docs/deployment/WEB.md](docs/deployment/WEB.md) for the full caveat, and for the `scripts/deploy-web.sh` pipeline that builds and deploys all three web apps above.
 
@@ -90,7 +90,7 @@ This repository is under active restructuring. `docs/architecture/CURRENT_ARCHIT
 10. Landing page
 11. Blog series (3 posts published: Shopify/Admin, Blinkit/Client, Uber Eats geolocation/Delivery — see [blog/](blog/))
 12. Testing and validation
-13. Web deployment pipeline (Admin + Client live; Delivery builds and smoke-tests, hosting site not yet created — see [docs/deployment/WEB.md](docs/deployment/WEB.md))
+13. ~~Web deployment pipeline (Admin + Client + Delivery → Firebase Hosting)~~
 
 ## License
 
