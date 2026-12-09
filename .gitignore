@@ -14,3 +14,17 @@ Thumbs.db
 *.env
 .env.*
 service-account*.json
+
+# Local tool state and secrets (never commit)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+credentials.txt
+*credentials*.txt
+*.jks
+*.keystore
+key.properties
+.env
+!.env.example
+*-firebase-adminsdk-*.json
+.firebase/
