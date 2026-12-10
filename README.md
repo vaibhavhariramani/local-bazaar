@@ -195,7 +195,13 @@ cd e2e && npm install && npx playwright test
 
 ## 🤖 Build for Android
 
-Build each mobile app from its own folder with `flutter build appbundle --release`. Store IDs `com.vaibhav.localbazaar.shop`, `.admin` and `.rider`, and release signing, are being added in open pull requests on each app. See each app's README.
+The submodules are the open-source multi-store apps. Local Bazaar's builds apply the Local Bazaar brand from [brands/](brands/) and a private Firebase config at build time:
+
+```bash
+scripts/build-delivery.sh ~/lb-private/delivery appbundle --release   # rider app, com.vaibhav.localbazaar.rider
+```
+
+In CI, run the **Build Local Bazaar Delivery** workflow. It reads the Firebase config and signing key from repository secrets. The customer and admin apps will follow the same pattern.
 
 ## 🌐 Run on the web
 
@@ -208,7 +214,7 @@ The rider app's web build is for testing and dispatchers: browsers only share lo
 
 ## 🎨 Branding
 
-The brand green is `#0F9D6C`. Each app's README lists where its name, colours, icon and splash screen live. The landing page styles are in [landing-page/](landing-page/).
+The brand green is `#0F9D6C`. Each app's public brand (name, store IDs, colours, icon) is in [brands/](brands/README.md); the open-source apps carry a generic default brand of their own. The landing page styles are in [landing-page/](landing-page/).
 
 ## 🤝 Contributing
 
