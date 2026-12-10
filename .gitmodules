@@ -1,11 +1,11 @@
 [submodule "Multi-Store-Admin-Panel"]
 	path = Multi-Store-Admin-Panel
-	url = https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App.git
-	branch = getx-architecture
+	url = https://github.com/vaibhavhariramani/multi-store-ecommerce-admin.git
+	branch = main
 [submodule "Multi-Store-Client-App"]
 	path = Multi-Store-Client-App
-	url = https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase.git
-	branch = getx_Architecture
+	url = https://github.com/vaibhavhariramani/multi-store-ecommerce-app.git
+	branch = main
 [submodule "Multi-Store-Delivery-App"]
 	path = Multi-Store-Delivery-App
 	url = https://github.com/vaibhavhariramani/delivery-app-using-flutter.git

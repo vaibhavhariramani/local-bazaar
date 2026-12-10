@@ -35,14 +35,14 @@ Say you're improving the admin dashboard:
 ```bash
 cd Multi-Store-Admin-Panel
 
-git status                 # confirm you're on getx-architecture, not detached HEAD
-git checkout getx-architecture   # if you land in detached HEAD, see below
+git status                 # confirm you're on main, not detached HEAD
+git checkout main   # if you land in detached HEAD, see below
 
 # ... make your changes ...
 
 git add .
 git commit -m "Improve admin dashboard UX"
-git push origin getx-architecture   # pushes to VDS-Admin-Panel-Ecommerce-App, NOT to local-bazaar
+git push origin main   # pushes to multi-store-ecommerce-admin, NOT to local-bazaar
 
 cd ..
 git add Multi-Store-Admin-Panel     # stages the NEW commit hash as the submodule pointer
@@ -52,17 +52,17 @@ git push                            # pushes the pointer update to local-bazaar
 
 Two pushes, two different repositories, two different commits. If you skip the second `git push` (from the master repo root), the admin panel repo has your change but `local-bazaar` still points at the old commit — anyone who clones `local-bazaar` and runs `git submodule update` will silently get the *old* code.
 
-Branch-per-app note: each submodule is pinned to a specific branch in `.gitmodules` (Admin: `getx-architecture`, Delivery: `main`, Client: `getx_Architecture` — note the different casing/underscore, that's the actual branch name on that repo, not a typo). `git submodule update --remote` will only ever pull that configured branch.
+Branch-per-app note: each submodule is pinned to a specific branch in `.gitmodules` (Admin: `main`, Delivery: `main`, Client: `main` — note the different casing/underscore, that's the actual branch name on that repo, not a typo). `git submodule update --remote` will only ever pull that configured branch.
 
 ## Detached HEAD
 
-After `git submodule update --init`, each submodule checks out a specific *commit*, not a branch — so `git -C Multi-Store-Admin-Panel status` will normally say `HEAD detached at abc123`. This is expected and harmless for reading code. It becomes a problem the moment you commit: a commit made in detached HEAD isn't on any branch, so `git push origin getx-architecture` won't include it and it's easy to lose track of.
+After `git submodule update --init`, each submodule checks out a specific *commit*, not a branch — so `git -C Multi-Store-Admin-Panel status` will normally say `HEAD detached at abc123`. This is expected and harmless for reading code. It becomes a problem the moment you commit: a commit made in detached HEAD isn't on any branch, so `git push origin main` won't include it and it's easy to lose track of.
 
 **Before editing any submodule's code, always run:**
 
 ```bash
-git -C Multi-Store-Admin-Panel checkout getx-architecture
-git -C Multi-Store-Admin-Panel pull origin getx-architecture
+git -C Multi-Store-Admin-Panel checkout main
+git -C Multi-Store-Admin-Panel pull origin main
 ```
 
 If you already committed in detached HEAD by mistake:
@@ -70,7 +70,7 @@ If you already committed in detached HEAD by mistake:
 ```bash
 cd Multi-Store-Admin-Panel
 git branch recover-my-work      # creates a branch pointing at your detached commits
-git checkout getx-architecture
+git checkout main
 git merge recover-my-work       # or cherry-pick, if you only want some commits
 ```
 
@@ -103,7 +103,7 @@ git checkout -b my-feature-branch
 # ... work, commit, push to origin ...
 ```
 
-Merging `my-feature-branch` into `getx-architecture` and updating `.gitmodules`/the pointer is a separate, deliberate step — nothing here happens automatically.
+Merging `my-feature-branch` into `main` and updating `.gitmodules`/the pointer is a separate, deliberate step — nothing here happens automatically.
 
 ## CI/CD considerations
 

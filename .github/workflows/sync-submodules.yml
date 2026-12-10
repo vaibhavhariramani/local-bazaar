@@ -1,0 +1,43 @@
+name: Sync submodules
+
+# Moves each app submodule to the latest commit on its `main` branch, so
+# pull requests merged in the app repos show up here without manual work.
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch: {}
+  repository_dispatch:
+    types: [app-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-submodules
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'vaibhavhariramani/local-bazaar'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 1
+
+      - name: Update submodule pins to each app's main
+        run: |
+          git submodule update --init --remote --depth 1
+          git submodule status
+
+      - name: Commit if anything moved
+        run: |
+          if git diff --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Sync app submodules to latest main"
+          git push

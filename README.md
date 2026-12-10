@@ -77,8 +77,8 @@ Captured from the live web builds on 2026-12-10.
 
 | App | Role | Repository (submodule) | Live |
 |---|---|---|---|
-| [Multi-Store-Admin-Panel](Multi-Store-Admin-Panel) | Merchants and platform admins | [VDS-Admin-Panel-Ecommerce-App](https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App/tree/getx-architecture) (`getx-architecture`) | [admin](https://local-bazaar-admin-panel.web.app) |
-| [Multi-Store-Client-App](Multi-Store-Client-App) | Customers | [Ecommerce-App-using-Flutter-and-Firebase](https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase/tree/getx_Architecture) (`getx_Architecture`) | [shop](https://local-bazaar-shop.web.app) |
+| [Multi-Store-Admin-Panel](Multi-Store-Admin-Panel) | Merchants and platform admins | [multi-store-ecommerce-admin](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin) (`main`) | [admin](https://local-bazaar-admin-panel.web.app) |
+| [Multi-Store-Client-App](Multi-Store-Client-App) | Customers | [multi-store-ecommerce-app](https://github.com/vaibhavhariramani/multi-store-ecommerce-app) (`main`) | [shop](https://local-bazaar-shop.web.app) |
 | [Multi-Store-Delivery-App](Multi-Store-Delivery-App) | Riders | [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter) (`main`) | [delivery](https://local-bazaar-delivery.web.app) |
 
 Each app is a normal, independently cloneable repository with its own README covering setup, Android, web and branding. Submodules do not update themselves; read [docs/development/GIT_SUBMODULES.md](docs/development/GIT_SUBMODULES.md) before changing app code from inside this repo.
@@ -235,12 +235,12 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Most changes belong in an app's own rep
 - Cash on delivery only until the Razorpay work is merged.
 - No order cancellation flow in any app yet.
 - No in-app account deletion in the customer and rider apps yet, which the app stores require.
-- Submodule pins can lag the app branches; run `git submodule update --remote` to move them.
+- Submodule pins follow each app's `main` automatically: the [Sync submodules](.github/workflows/sync-submodules.yml) workflow runs every hour, so a pull request merged in any app repo shows up here within the hour. Run it by hand from the Actions tab to sync at once.
 
 ## 🔗 Related projects
 
-- [VDS-Admin-Panel-Ecommerce-App](https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App/tree/getx-architecture): admin panel and shared backend.
-- [Ecommerce-App-using-Flutter-and-Firebase](https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase/tree/getx_Architecture): customer app.
+- [multi-store-ecommerce-admin](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin): admin panel and shared backend.
+- [multi-store-ecommerce-app](https://github.com/vaibhavhariramani/multi-store-ecommerce-app): customer app.
 - [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter): rider app.
 - [E-commerce-Android-App](https://github.com/vaibhavhariramani/E-commerce-Android-App): native Kotlin + Compose shopping app on the same Firestore schema.
 

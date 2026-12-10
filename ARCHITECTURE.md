@@ -52,7 +52,7 @@ One state machine, understood identically by all three apps (an order created by
 
 ## Why GetX, why not a rewrite
 
-Admin and Client are already built on GetX with a real modular structure (`bindings/controllers/views` per feature) — that foundation is being kept and extended, not replaced. Delivery's repo is nominally on a `getx-architecture` branch but doesn't actually use GetX (no `get` dependency, no controllers, just raw `StatefulWidget`s and `Navigator.push`) — its rewrite brings it in line with its siblings rather than introducing a new pattern. See the blog post on GetX (`blog/03-why-we-used-getx.md`, planned) for the reasoning in more depth.
+Admin and Client are already built on GetX with a real modular structure (`bindings/controllers/views` per feature) — that foundation is being kept and extended, not replaced. Delivery's repo is nominally on a `main` branch but doesn't actually use GetX (no `get` dependency, no controllers, just raw `StatefulWidget`s and `Navigator.push`) — its rewrite brings it in line with its siblings rather than introducing a new pattern. See the blog post on GetX (`blog/03-why-we-used-getx.md`, planned) for the reasoning in more depth.
 
 ## Non-goals
 
