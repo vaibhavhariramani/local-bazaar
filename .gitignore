@@ -28,3 +28,8 @@ key.properties
 !.env.example
 *-firebase-adminsdk-*.json
 .firebase/
+
+# Firebase client config: kept in CI secrets or a private folder, never here
+firebase_options.dart
+google-services.json
+GoogleService-Info.plist

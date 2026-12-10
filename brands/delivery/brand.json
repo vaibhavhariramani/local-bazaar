@@ -1,0 +1,12 @@
+{
+  "appName": "Local Bazaar Delivery",
+  "shortName": "LB Delivery",
+  "description": "Local Bazaar Delivery — rider app for accepting, picking up, and delivering local orders.",
+  "operatorName": "Local Bazaar",
+  "androidApplicationId": "com.vaibhav.localbazaar.rider",
+  "iosBundleId": "com.vaibhav.localbazaar.rider",
+  "primaryColor": "#0F9D6C",
+  "primaryColorDark": "#34C98E",
+  "accentColor": "#F5A623",
+  "icon": "icon.png"
+}
