@@ -12,7 +12,7 @@ Local merchants often have good products and no real digital presence. Quick-com
 |---|---|---|
 | [Multi-Store-Admin-Panel](Multi-Store-Admin-Panel) | Merchant/admin platform — products, orders, storefront, billing, team | [VDS-Admin-Panel-Ecommerce-App](https://github.com/vaibhavhariramani/VDS-Admin-Panel-Ecommerce-App) (`getx-architecture`) |
 | [Multi-Store-Client-App](Multi-Store-Client-App) | Customer shopping app — discover stores, order, track | [Ecommerce-App-using-Flutter-and-Firebase](https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase) (`getx_Architecture`) |
-| [Multi-Store-Delivery-App](Multi-Store-Delivery-App) | Delivery rider app — accept, pick up, deliver, earn | [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter) (`getx-architecture`) |
+| [Multi-Store-Delivery-App](Multi-Store-Delivery-App) | Delivery rider app — accept, pick up, deliver, earn | [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter) (`main`) |
 
 Each is a real, independently-cloneable repository, wired into this master repo as a **git submodule** — see [docs/development/GIT_SUBMODULES.md](docs/development/GIT_SUBMODULES.md) before touching any app's code from inside this master repo. Submodules do not auto-sync; that document explains exactly what does and doesn't happen automatically.
 

@@ -9,4 +9,4 @@
 [submodule "Multi-Store-Delivery-App"]
 	path = Multi-Store-Delivery-App
 	url = https://github.com/vaibhavhariramani/delivery-app-using-flutter.git
-	branch = getx-architecture
+	branch = main

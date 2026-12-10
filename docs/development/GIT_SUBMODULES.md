@@ -52,7 +52,7 @@ git push                            # pushes the pointer update to local-bazaar
 
 Two pushes, two different repositories, two different commits. If you skip the second `git push` (from the master repo root), the admin panel repo has your change but `local-bazaar` still points at the old commit — anyone who clones `local-bazaar` and runs `git submodule update` will silently get the *old* code.
 
-Branch-per-app note: each submodule is pinned to a specific branch in `.gitmodules` (Admin/Delivery: `getx-architecture`, Client: `getx_Architecture` — note the different casing/underscore, that's the actual branch name on that repo, not a typo). `git submodule update --remote` will only ever pull that configured branch.
+Branch-per-app note: each submodule is pinned to a specific branch in `.gitmodules` (Admin: `getx-architecture`, Delivery: `main`, Client: `getx_Architecture` — note the different casing/underscore, that's the actual branch name on that repo, not a typo). `git submodule update --remote` will only ever pull that configured branch.
 
 ## Detached HEAD
 
