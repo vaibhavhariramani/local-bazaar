@@ -1,6 +1,30 @@
 # Local Bazaar
 
+<p>
+  <a href="https://local-bazaar-shop.web.app"><img alt="Shop live" src="https://img.shields.io/badge/shop-live-12a06b?logo=firebase&logoColor=white"></a>
+  <a href="https://local-bazaar-admin-panel.web.app"><img alt="Admin live" src="https://img.shields.io/badge/admin-live-12a06b?logo=firebase&logoColor=white"></a>
+  <a href="https://local-bazaar-delivery.web.app"><img alt="Delivery live" src="https://img.shields.io/badge/delivery-live-12a06b?logo=firebase&logoColor=white"></a>
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-GetX-02569B?logo=flutter&logoColor=white">
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-Firestore%20%7C%20Functions%20%7C%20FCM-FFCA28?logo=firebase&logoColor=black">
+</p>
+
 A multi-store local commerce platform: independent local merchants get an online storefront, customers discover and order from nearby stores, and independent riders deliver. One shared Firebase backend, three Flutter apps.
+
+## Screenshots
+
+Captured from the live web builds on 2026-12-10.
+
+| Customer app: home | Customer app: sign in | Rider app: sign in |
+|---|---|---|
+| <img src="docs/screenshots/shop-home-mobile.png" width="240" alt="Customer app home with categories and nearby shops"> | <img src="docs/screenshots/shop-mobile.png" width="240" alt="Customer app sign-in"> | <img src="docs/screenshots/delivery-mobile.png" width="240" alt="Rider app sign-in"> |
+
+**Admin panel (shop owners)**
+
+<img src="docs/screenshots/admin-desktop.png" width="820" alt="Admin panel landing page with dashboard preview">
+
+**Customer app on desktop**
+
+<img src="docs/screenshots/shop-desktop.png" width="820" alt="Customer app desktop sign-in">
 
 ## The problem
 
