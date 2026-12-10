@@ -1,37 +1,40 @@
 <div align="center">
 
-<img src="docs/banner.jpg" alt="Local Bazaar: customer app, admin panel and rider app" width="100%">
+<img src="docs/banner.jpg" alt="Local Bazaar: local shops, online, delivered by local riders" width="100%">
 
-# Local Bazaar
+<h3>An open-source, multi-store commerce platform for neighbourhood shops.<br>A shopping app, a merchant back office and a rider app on one Firebase backend.</h3>
 
-**Local shops, online. Delivered by local riders.**<br>
-A multi-store commerce platform: merchants get an online storefront, customers discover and order from shops nearby, and independent riders deliver. Three Flutter apps, one Firebase backend.
-
-[![Shop](https://img.shields.io/badge/shop-live-0F9D6C?logo=firebase&logoColor=white)](https://local-bazaar-shop.web.app)
-[![Admin](https://img.shields.io/badge/admin-live-0F9D6C?logo=firebase&logoColor=white)](https://local-bazaar-admin-panel.web.app)
-[![Delivery](https://img.shields.io/badge/delivery-live-0F9D6C?logo=firebase&logoColor=white)](https://local-bazaar-delivery.web.app)
-[![License](https://img.shields.io/badge/license-all%20rights%20reserved-F4A261.svg)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/vaibhavhariramani/local-bazaar/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=0F9D6C)](https://github.com/vaibhavhariramani/local-bazaar/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/vaibhavhariramani/local-bazaar?color=0F9D6C&logo=github)](https://github.com/vaibhavhariramani/local-bazaar/releases)
+[![Downloads](https://img.shields.io/github/downloads/vaibhavhariramani/local-bazaar/total?color=0F9D6C&logo=github)](https://github.com/vaibhavhariramani/local-bazaar/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-064E3B)](LICENSE)
 <br>
-[![Flutter](https://img.shields.io/badge/Flutter-GetX-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Firebase](https://img.shields.io/badge/Firebase-Firestore%20·%20Functions%20·%20FCM-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
-[![Playwright](https://img.shields.io/badge/e2e-Playwright-2EAD33?logo=playwright&logoColor=white)](e2e/)
-[![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web-264653)](#-the-three-apps)
+[![Flutter](https://img.shields.io/badge/Flutter-3.29%20%C2%B7%203.50-064E3B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Platforms](https://img.shields.io/badge/platforms-Android%20%C2%B7%20iOS%20%C2%B7%20Web-064E3B)](#-get-the-app)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-34D399)](CONTRIBUTING.md)
+[![Stars](https://img.shields.io/github/stars/vaibhavhariramani/local-bazaar?style=flat&color=34D399&logo=github)](https://github.com/vaibhavhariramani/local-bazaar/stargazers)
 
-<a href="https://local-bazaar-shop.web.app"><img src="https://img.shields.io/badge/▶%20Shop%20now-0F9D6C?style=for-the-badge" alt="Open the shop"></a>
-<a href="https://local-bazaar-admin-panel.web.app"><img src="https://img.shields.io/badge/Open%20your%20shop-264653?style=for-the-badge" alt="Open the admin panel"></a>
-<a href="https://local-bazaar-delivery.web.app"><img src="https://img.shields.io/badge/Ride%20with%20us-E76F51?style=for-the-badge" alt="Open the rider app"></a>
+<a href="https://local-bazaar-shop.web.app"><img src="https://img.shields.io/badge/Try%20the%20web%20demo-0F9D6C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Try the web demo"></a>
+<a href="https://github.com/vaibhavhariramani/delivery-app-using-flutter/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-064E3B?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+<a href="#-docker"><img src="https://img.shields.io/badge/Run%20with%20Docker-34D399?style=for-the-badge&logo=docker&logoColor=white" alt="Run with Docker"></a>
 
 </div>
 
 ---
 
-Local merchants often have good products and no real digital presence. Quick-commerce apps and large marketplaces dominate discovery, and a customer three streets from a good grocer has no way to find them online. Local Bazaar closes that gap without asking a merchant to become a software company.
+Local merchants often have good products and no real digital presence. Quick-commerce apps and big marketplaces own discovery, so a customer three streets from a good grocer can't find them online. **Local Bazaar** closes that gap without asking a merchant to become a software company: shops get a storefront and a back office, customers order from several nearby shops in one cart, and independent riders deliver.
 
-This repository is the umbrella: platform documentation, the landing page, the blog, deploy scripts and end-to-end tests, with the three apps wired in as **git submodules**.
+This is the umbrella repository: platform docs, the landing page, the blog, deploy scripts and smoke tests, with the three apps wired in as **git submodules** that follow each app's `main`.
+
+| App | Repository | For | Platforms |
+| --- | --- | --- | --- |
+| 🛍️ **Shop** | [multi-store-ecommerce-app](https://github.com/vaibhavhariramani/multi-store-ecommerce-app) | Customers | Android · iOS · Web |
+| 🧑‍💼 **Admin** | [multi-store-ecommerce-admin](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin) | Merchants and platform staff; owns the backend | Web (Android build available) |
+| 🛵 **Rider** | [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter) | Delivery partners | Android · iOS · Web |
 
 ## ✨ Features
 
-| | Feature | What it does |
+| | Feature | Why it matters |
 | :-: | --- | --- |
 | 🏪 | **Self-service shop onboarding** | A merchant signs up, picks what they sell and where, adds a product and has a live storefront in minutes. |
 | 🛍️ | **Storefront per shop** | Each shop designs its own home page, banners, navigation and pages in the admin panel; customers see it in the shop app. |
@@ -40,50 +43,96 @@ This repository is the umbrella: platform documentation, the landing page, the b
 | 🚚 | **Rider dispatch** | Orders that are ready for pickup are pushed to online riders nearby; the server checks the delivery radius before assigning. |
 | 🧑‍💼 | **Role hierarchy** | Super, country, region and shop admins, each scoped to what they own. |
 | 🔔 | **Push notifications** | Firebase Cloud Messaging for riders and customers. |
-| 🧪 | **End-to-end tests** | Playwright checks that all three web apps boot, render and stay visually stable. |
+| 🧪 | **Try it offline** | Every app ships a Docker demo with the Firebase emulators and realistic seeded data. |
+| 🔐 | **Store isolation in the rules** | Each shop's orders and bills are locked to that shop by tested Firestore rules, not just the UI. |
 
 ## 📸 Screenshots
 
-Captured from the live web builds on 2026-12-10.
+Real captures from each app's emulator demo, seeded with the same Jaipur marketplace (taken with Playwright at 2x; the scripts live in each app's `tool/screenshots`).
 
 <div align="center">
 
-| Customer: home | Customer: sign in | Rider: sign in |
-| :-: | :-: | :-: |
-| <img src="docs/screenshots/shop-home-mobile.png" width="220" alt="Customer app home with categories and nearby shops"> | <img src="docs/screenshots/shop-mobile.png" width="220" alt="Customer app sign-in"> | <img src="docs/screenshots/delivery-mobile.png" width="220" alt="Rider app sign-in"> |
+| Shop: home | Shop: storefront | Shop: cart | Rider: deliveries | Rider: earnings |
+| :-: | :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/shop-home.jpg" width="150" alt="Customer app home"> | <img src="docs/screenshots/shop-store.jpg" width="150" alt="A shop's storefront"> | <img src="docs/screenshots/shop-cart.jpg" width="150" alt="Cart with cash on delivery"> | <img src="docs/screenshots/rider-deliveries.jpg" width="150" alt="Nearby deliveries"> | <img src="docs/screenshots/rider-earnings.jpg" width="150" alt="Rider earnings"> |
 
-<details open>
-<summary><b>🖥️ Admin panel (shop owners)</b></summary>
-<br>
-<img src="docs/screenshots/admin-desktop.png" width="80%" alt="Admin panel landing page with dashboard preview">
-</details>
-
-<details>
-<summary><b>🖥️ Customer app on desktop</b></summary>
-<br>
-<img src="docs/screenshots/shop-desktop.png" width="80%" alt="Customer app sign-in on desktop">
-</details>
+| Admin: dashboard | Admin: online orders |
+| :-: | :-: |
+| <img src="docs/screenshots/admin-dashboard.jpg" width="400" alt="Shop dashboard"> | <img src="docs/screenshots/admin-orders.jpg" width="400" alt="Online orders"> |
 
 </div>
 
-## 👥 Who it's for
+<details>
+<summary><b>🌙 Dark mode</b></summary>
+<br>
+<div align="center">
 
-- **Merchants** who want to sell online without building their own site.
-- **Customers** who would rather buy from shops in their own neighbourhood.
-- **Riders** who want delivery work close to home.
-- **Operators and developers** who want to run, study or extend a complete multi-store platform on Flutter and Firebase.
+| Shop: home | Shop: cart | Rider: deliveries | Rider: earnings |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/shop-home-dark.jpg" width="170" alt="Customer home, dark"> | <img src="docs/screenshots/shop-cart-dark.jpg" width="170" alt="Cart, dark"> | <img src="docs/screenshots/rider-deliveries-dark.jpg" width="170" alt="Deliveries, dark"> | <img src="docs/screenshots/rider-earnings-dark.jpg" width="170" alt="Earnings, dark"> |
 
-## 📦 The three apps
+<img src="docs/screenshots/admin-dashboard-dark.jpg" width="640" alt="Admin dashboard, dark (work in progress)">
 
-| App | Role | Repository (submodule) | Live |
-|---|---|---|---|
-| [Multi-Store-Admin-Panel](Multi-Store-Admin-Panel) | Merchants and platform admins | [multi-store-ecommerce-admin](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin) (`main`) | [admin](https://local-bazaar-admin-panel.web.app) |
-| [Multi-Store-Client-App](Multi-Store-Client-App) | Customers | [multi-store-ecommerce-app](https://github.com/vaibhavhariramani/multi-store-ecommerce-app) (`main`) | [shop](https://local-bazaar-shop.web.app) |
-| [Multi-Store-Delivery-App](Multi-Store-Delivery-App) | Riders | [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter) (`main`) | [delivery](https://local-bazaar-delivery.web.app) |
+</div>
+</details>
 
-Each app is a normal, independently cloneable repository with its own README covering setup, Android, web and branding. Submodules do not update themselves; read [docs/development/GIT_SUBMODULES.md](docs/development/GIT_SUBMODULES.md) before changing app code from inside this repo.
+<details>
+<summary><b>🖥️ More desktop screens</b></summary>
+<br>
+<div align="center">
 
-## 🏗 Architecture
+<img src="docs/screenshots/admin-products.jpg" width="640" alt="Admin product catalogue"><br><br>
+<img src="docs/screenshots/admin-storefront.jpg" width="640" alt="Admin storefront editor"><br><br>
+<img src="docs/screenshots/shop-orders.jpg" width="200" alt="Customer order history"> <img src="docs/screenshots/rider-delivery-details.jpg" width="200" alt="Rider delivery details">
+
+</div>
+</details>
+
+## 📲 Get the app
+
+| App | Web | Android | iOS | Docker demo |
+| --- | --- | --- | --- | --- |
+| 🛍️ Shop | [local-bazaar-shop.web.app](https://local-bazaar-shop.web.app) | [Releases](https://github.com/vaibhavhariramani/multi-store-ecommerce-app/releases) | Build from source | `ghcr.io/vaibhavhariramani/multi-store-ecommerce-app` |
+| 🧑‍💼 Admin | [local-bazaar-admin-panel.web.app](https://local-bazaar-admin-panel.web.app) | [Releases](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin/releases) | n/a | `ghcr.io/vaibhavhariramani/multi-store-ecommerce-admin` |
+| 🛵 Rider | [local-bazaar-delivery.web.app](https://local-bazaar-delivery.web.app) | [Releases](https://github.com/vaibhavhariramani/delivery-app-using-flutter/releases) | Build from source | `ghcr.io/vaibhavhariramani/delivery-app-using-flutter` |
+
+APKs are built by each app's release workflow when a `v*` tag is pushed; no release has been published yet. The web apps are live and connected to the Local Bazaar Firebase project. Apps are not on Google Play or the App Store yet.
+
+## 🐳 Docker
+
+Each app has a self-contained demo image: the web build plus the Firebase emulators, seeded with the same sample marketplace. Run one at a time (they share the emulator ports):
+
+```bash
+docker run --rm -p 8601:8601 -p 9099:9099 -p 8080:8080 ghcr.io/vaibhavhariramani/multi-store-ecommerce-app    # shop:  localhost:8601, customer@example.com / demo1234
+docker run --rm -p 8600:8600 -p 9099:9099 -p 8080:8080 ghcr.io/vaibhavhariramani/multi-store-ecommerce-admin  # admin: localhost:8600/login, owner@example.com / demo1234
+docker run --rm -p 8602:8602 -p 9099:9099 -p 8080:8080 ghcr.io/vaibhavhariramani/delivery-app-using-flutter   # rider: localhost:8602, rider@example.com / demo1234
+```
+
+This repository's own image serves the landing page and blog: `docker run --rm -p 8080:80 ghcr.io/vaibhavhariramani/local-bazaar`. Images are published from each repo's `main` by its container workflow.
+
+## 🛠️ Build from source
+
+```bash
+git clone --recurse-submodules https://github.com/vaibhavhariramani/local-bazaar.git
+cd local-bazaar
+git submodule update --init --recursive   # if you cloned without submodules
+```
+
+Then follow the app's own README. Each one has a copy-paste offline setup (emulators plus seed) and the steps to connect your own Firebase project:
+
+- [Shop: build from source](https://github.com/vaibhavhariramani/multi-store-ecommerce-app#%EF%B8%8F-build-from-source) (Flutter 3.50)
+- [Admin: build from source](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin#%EF%B8%8F-build-from-source) (Flutter 3.29.2, pinned by `flutter_dashboard`)
+- [Rider: build from source](https://github.com/vaibhavhariramani/delivery-app-using-flutter#%EF%B8%8F-build-from-source) (Flutter 3.50)
+
+All three share one Firebase project; the admin panel repository deploys the Firestore rules, indexes and Cloud Functions. To build, smoke-test and deploy the three web apps together:
+
+```bash
+./scripts/deploy-web.sh              # build, smoke-test and deploy all three
+./scripts/deploy-web.sh --build-only # build and smoke-test only
+cd e2e && npm install && npx playwright test   # smoke tests against the deployed apps
+```
+
+## 🧭 How it works
 
 ```mermaid
 flowchart TB
@@ -129,127 +178,50 @@ local-bazaar/
 ├── docs/                       architecture, deployment, development guides
 ├── landing-page/               public marketing site and /blogs
 ├── blog/                       engineering write-ups
-├── e2e/                        Playwright tests against the deployed web apps
+├── e2e/                        Playwright smoke tests against the deployed web apps
 ├── scripts/deploy-web.sh       build, smoke-test and deploy all three web apps
+├── Dockerfile                  landing page image (nginx)
 ├── ARCHITECTURE.md  SECURITY.md  CONTRIBUTING.md
 ```
 
-## 🧰 Tech stack
-
-| Layer | Technology |
-|---|---|
-| Apps | Flutter, Dart 3, GetX |
-| Backend | Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions (Node 20), Cloud Messaging, Hosting |
-| Maps and location | OpenStreetMap (`flutter_map`), `geolocator` |
-| Testing | `flutter test` in each app, Playwright in `e2e/` |
-| CI/CD | GitHub Actions in the admin repo; `scripts/deploy-web.sh` for all three web apps |
-
-## ✅ Prerequisites
-
-- Git, with submodule support.
-- Flutter with Dart 3. The admin panel currently needs **Flutter 3.29.2**; check each app's README for its own range.
-- Node.js 20 and the Firebase CLI (`npm install -g firebase-tools`).
-- Android Studio or Xcode for mobile builds.
-
-## 🎯 Flutter and Dart compatibility
-
-Checked on 2026-12-10 with `flutter build web --release`:
-
-| App | Dart constraint | Flutter 3.29.2 | Flutter 3.50.2 |
-|---|---|---|---|
-| Admin panel | `>=3.0.6 <4.0.0` | ✅ builds | ❌ 10 compile errors (`flutter_dashboard`, theme APIs) |
-| Customer app | `>=3.0.6 <4.0.0` | not checked | ✅ builds |
-| Delivery app | `>=3.0.6 <4.0.0` | ✅ builds | ❌ fails in the locked `google_fonts` 4.0.4 |
-
-Android and iOS builds were not part of this check.
-
-## 🔥 Firebase setup
-
-All three apps share one Firebase project. The admin panel repository owns the backend: `firestore.rules`, `firestore.indexes.json` and `functions/` are deployed from there. To stand up your own copy:
-
-1. Create a Firebase project (Blaze plan, for Cloud Functions) and enable Authentication, Firestore, Storage and Cloud Messaging.
-2. From `Multi-Store-Admin-Panel/`, deploy the rules, indexes and functions.
-3. In each app folder, run `flutterfire configure --project=<your-project-id>` to generate that app's config.
-4. Create three Hosting sites if you want the web builds (`firebase hosting:sites:create <name>`) and update each app's `.firebaserc`.
-
-## ⚙️ Environment configuration
-
-There is no shared `.env`. Each app keeps its Firebase client config in generated files (`lib/firebase_options.dart`, `google-services.json`, `GoogleService-Info.plist`), and the admin app reads `USE_EMULATOR` with `--dart-define` for tests. The deploy script needs only a logged-in Firebase CLI with Hosting access. Secrets for CI live in GitHub repository secrets, never in files.
-
-## 💻 Run locally
-
-```bash
-git clone --recurse-submodules https://github.com/vaibhavhariramani/local-bazaar.git
-cd local-bazaar
-# already cloned without submodules?
-git submodule update --init --recursive
-
-cd Multi-Store-Client-App && flutter pub get && flutter run
-```
-
-Run the end-to-end tests against the deployed apps:
-
-```bash
-cd e2e && npm install && npx playwright test
-```
-
-## 🤖 Build for Android
-
-Build each mobile app from its own folder with `flutter build appbundle --release`. Store IDs `com.vaibhav.localbazaar.shop`, `.admin` and `.rider`, and release signing, are being added in open pull requests on each app. See each app's README.
-
-## 🌐 Run on the web
-
-```bash
-./scripts/deploy-web.sh              # build, smoke-test and deploy all three
-./scripts/deploy-web.sh --build-only # build and smoke-test only
-```
-
-The rider app's web build is for testing and dispatchers: browsers only share location while the tab is in the foreground. See [docs/deployment/WEB.md](docs/deployment/WEB.md).
-
-## 🎨 Branding
-
-The brand green is `#0F9D6C`. Each app's README lists where its name, colours, icon and splash screen live. The landing page styles are in [landing-page/](landing-page/).
-
-## 🤝 Contributing
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md). Most changes belong in an app's own repository; this repo then bumps the submodule pointer.
+**The clever part:** the three apps never talk to each other. They coordinate only through order documents in Firestore, and the order's `status` field is the whole protocol: the shop moves it to `ready_for_pickup`, a Cloud Function pushes it to riders in range, `acceptDelivery` assigns exactly one rider inside a transaction, and the customer app just listens. Shop scoping (`shopId` on every order, product and bill) is enforced by the shared, tested security rules, so a new client, or a modified one, can't widen what it sees.
 
 ## 🗺️ Roadmap
 
-- [x] Repository and architecture audit
-- [x] Git submodule setup
 - [x] One Firebase project for all three apps
 - [x] Delivery app rewrite (GetX, FCM, pickup and delivery flow, earnings)
 - [x] Landing page and blog
-- [x] Web deployment pipeline for all three apps
-- [ ] Admin panel redesign: storefront sub-screens and settings still open
-- [ ] Customer app redesign: categories, search and checkout polish still open
-- [ ] Online payments (Razorpay, in review)
-- [ ] Security hardening (see [SECURITY.md](SECURITY.md))
+- [x] Offline Docker demos, CI and real screenshots for every app
+- [ ] Online payments (Razorpay)
+- [ ] In-app account deletion in the shop and rider apps (store requirement)
+- [ ] Order cancellation
 - [ ] Store releases with the new app ids
-- [ ] Performance work
-- [ ] Authenticated end-to-end tests
+- [ ] Admin panel off `flutter_dashboard` so all apps build on current Flutter
+- [ ] Security hardening (see [SECURITY.md](SECURITY.md))
 
-## ⚠️ Known limitations
+## 🤝 Contributing
 
-- Cash on delivery only until the Razorpay work is merged.
-- No order cancellation flow in any app yet.
-- No in-app account deletion in the customer and rider apps yet, which the app stores require.
-- Submodule pins follow each app's `main` automatically: the [Sync submodules](.github/workflows/sync-submodules.yml) workflow runs every hour, so a pull request merged in any app repo shows up here within the hour. Run it by hand from the Actions tab to sync at once.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Most changes belong in an app's own repository; the [Sync submodules](.github/workflows/sync-submodules.yml) workflow then moves the pointer here within the hour. Docs, the landing page and the blog are edited here directly. Start with [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/development/GIT_SUBMODULES.md](docs/development/GIT_SUBMODULES.md).
 
-## 🔗 Related projects
+## 🔐 Privacy & security
 
-- [multi-store-ecommerce-admin](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin): admin panel and shared backend.
-- [multi-store-ecommerce-app](https://github.com/vaibhavhariramani/multi-store-ecommerce-app): customer app.
-- [delivery-app-using-flutter](https://github.com/vaibhavhariramani/delivery-app-using-flutter): rider app.
-- [E-commerce-Android-App](https://github.com/vaibhavhariramani/E-commerce-Android-App): native Kotlin + Compose shopping app on the same Firestore schema.
+- No API key, Firebase config file, service account or keystore is committed in any of the repos; generated config files are git-ignored and CI reads them from secrets.
+- Riders share location only while online; customers' addresses go only to the shop and rider handling their order.
+- Known findings and their status are tracked openly in [SECURITY.md](SECURITY.md), including keys that still need rotating.
+- Found a vulnerability? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
-## 📄 Licence and security
+## 📄 License
 
-- **Licence:** see [LICENSE](LICENSE). All rights reserved by the author.
-- **Security:** findings and their status are tracked in [SECURITY.md](SECURITY.md). Please report new vulnerabilities privately to the maintainer rather than in a public issue.
+[MIT](LICENSE) © 2026 Vaibhav Hariramani. See [CHANGELOG.md](CHANGELOG.md) for what's new.
+
+---
 
 <div align="center">
-<br>
-Made with ❤️ in 🇮🇳 by <a href="https://github.com/vaibhavhariramani">Vaibhav Hariramani</a>
+
+**If this project helps you, please give it a ⭐. It helps others find it.**
+
+<a href="https://github.com/vaibhavhariramani/local-bazaar/stargazers"><img src="https://img.shields.io/github/stars/vaibhavhariramani/local-bazaar?style=for-the-badge&color=0F9D6C&logo=github" alt="Star on GitHub"></a>
+
+Made with ❤️ in 🇮🇳 by [Vaibhav Hariramani](https://github.com/vaibhavhariramani)
+
 </div>
