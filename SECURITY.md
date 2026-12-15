@@ -2,7 +2,7 @@
 
 This document tracks security findings across all three Local Bazaar apps and their remediation status. It is kept current as work progresses — an entry marked `Fixed` means the fix has landed in the relevant app's repo, not just been planned.
 
-Reporting a new vulnerability: open an issue in this repo (or the specific app's repo if it's app-specific) rather than a public disclosure, since this repo is private but the three app repos may not all be.
+Reporting a new vulnerability: please **do not open a public issue**. Use [GitHub private vulnerability reporting](https://github.com/vaibhavhariramani/local-bazaar/security/advisories/new) (or the same page on the affected app's repo), or contact the maintainer through the details on [their GitHub profile](https://github.com/vaibhavhariramani). You should get a reply within a week.
 
 ## Findings from the Phase 1 audit (2026-09-06)
 

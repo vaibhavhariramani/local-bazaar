@@ -1,6 +1,6 @@
 # Architecture
 
-This is the system-level entry point. Detailed docs live under [docs/architecture/](docs/architecture/), [docs/firebase/](docs/firebase/), [docs/development/](docs/development/), and [docs/deployment/](docs/deployment/) — this file is the map, not the territory.
+This is the system-level entry point. Detailed docs live under [docs/architecture/](docs/architecture/), the admin panel's [`firestore.rules`](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin/blob/main/firestore.rules), [docs/development/](docs/development/), and [docs/deployment/](docs/deployment/) — this file is the map, not the territory.
 
 ## The product shape
 

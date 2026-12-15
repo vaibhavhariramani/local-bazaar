@@ -8,7 +8,7 @@ This repo is a thin shell around three independent Flutter apps, wired in as git
 |---|---|
 | A fix or feature inside one app | Inside that app's submodule directory, on its own branch (see submodule doc), pushed to that app's own repo, then the pointer bumped in this repo |
 | Shared documentation | `docs/` in this repo directly |
-| Firestore rules/indexes/schema decisions that affect more than one app | `docs/firebase/` in this repo, then implemented in whichever app(s) own that data |
+| Firestore rules/indexes/schema decisions that affect more than one app | `firestore.rules` and `firestore.indexes.json` in the [admin panel repo](https://github.com/vaibhavhariramani/multi-store-ecommerce-admin), which owns the shared backend, then implemented in whichever app(s) own that data |
 | Landing page or blog content | `landing-page/` or `blog/` in this repo directly |
 | Cross-cutting setup scripts | `scripts/` in this repo directly |
 
@@ -16,7 +16,7 @@ This repo is a thin shell around three independent Flutter apps, wired in as git
 
 1. Read [docs/architecture/CURRENT_ARCHITECTURE.md](docs/architecture/CURRENT_ARCHITECTURE.md) — know what already exists before proposing to rebuild it.
 2. Check `docs/architecture/*.md` for the relevant target-architecture doc if one exists. If a doc describes something not yet built, it's marked `Status: Planned` — treat that as a spec to implement, not a bug report.
-3. For anything touching authentication, Firestore security rules, or cross-app data (orders, users, stores), check `docs/firebase/FIRESTORE_SECURITY.md` — store isolation is a hard requirement, not a nice-to-have.
+3. For anything touching authentication, Firestore security rules, or cross-app data (orders, users, stores), check the admin panel's `firestore.rules` and its tests in `tests/rules/` — store isolation is a hard requirement, not a nice-to-have.
 
 ## Code style
 
@@ -27,7 +27,7 @@ This repo is a thin shell around three independent Flutter apps, wired in as git
 
 ## Firestore schema changes
 
-Any change to a collection's shape, a new collection, or a change to how `shopId`/`regionId` tenant scoping works must be reflected in `docs/firebase/FIRESTORE_SCHEMA.md` in the same change. Undocumented schema drift is exactly what created the two unreconciled category collections this project inherited — don't repeat that.
+Any change to a collection's shape, a new collection, or a change to how `shopId`/`regionId` tenant scoping works must be reflected in [docs/architecture/MULTI_TENANCY.md](docs/architecture/MULTI_TENANCY.md) in the same change. Undocumented schema drift is exactly what created the two unreconciled category collections this project inherited — don't repeat that.
 
 ## Pull requests
 

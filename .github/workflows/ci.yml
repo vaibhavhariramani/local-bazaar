@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Links and landing page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links in Markdown and HTML
+        run: python3 scripts/check-links.py
+      - name: Check submodules point at the multi-store repos
+        run: |
+          git config -f .gitmodules --get-regexp 'submodule\..*\.url'
+          ! git config -f .gitmodules --get-regexp 'submodule\..*\.url' | grep -E 'VDS-Admin|Ecommerce-App-using-Flutter-and-Firebase'
+      - name: Build the landing page image
+        run: docker build -t local-bazaar-landing .
