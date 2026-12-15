@@ -184,6 +184,91 @@ local-bazaar/
 ├── ARCHITECTURE.md  SECURITY.md  CONTRIBUTING.md
 ```
 
+## 🧰 Tech stack
+
+| Layer | Technology |
+|---|---|
+| Apps | Flutter, Dart 3, GetX |
+| Backend | Firebase Authentication, Cloud Firestore, Cloud Storage, Cloud Functions (Node 20), Cloud Messaging, Hosting |
+| Maps and location | OpenStreetMap (`flutter_map`), `geolocator` |
+| Testing | `flutter test` in each app, Playwright in `e2e/` |
+| CI/CD | GitHub Actions in the admin repo; `scripts/deploy-web.sh` for all three web apps |
+
+## ✅ Prerequisites
+
+- Git, with submodule support.
+- Flutter with Dart 3. The admin panel currently needs **Flutter 3.29.2**; check each app's README for its own range.
+- Node.js 20 and the Firebase CLI (`npm install -g firebase-tools`).
+- Android Studio or Xcode for mobile builds.
+
+## 🎯 Flutter and Dart compatibility
+
+Checked on 2026-12-10 with `flutter build web --release`:
+
+| App | Dart constraint | Flutter 3.29.2 | Flutter 3.50.2 |
+|---|---|---|---|
+| Admin panel | `>=3.0.6 <4.0.0` | ✅ builds | ❌ 10 compile errors (`flutter_dashboard`, theme APIs) |
+| Customer app | `>=3.0.6 <4.0.0` | not checked | ✅ builds |
+| Delivery app | `>=3.0.6 <4.0.0` | ✅ builds | ❌ fails in the locked `google_fonts` 4.0.4 |
+
+Android and iOS builds were not part of this check.
+
+## 🔥 Firebase setup
+
+All three apps share one Firebase project. The admin panel repository owns the backend: `firestore.rules`, `firestore.indexes.json` and `functions/` are deployed from there. To stand up your own copy:
+
+1. Create a Firebase project (Blaze plan, for Cloud Functions) and enable Authentication, Firestore, Storage and Cloud Messaging.
+2. From `Multi-Store-Admin-Panel/`, deploy the rules, indexes and functions.
+3. In each app folder, run `flutterfire configure --project=<your-project-id>` to generate that app's config.
+4. Create three Hosting sites if you want the web builds (`firebase hosting:sites:create <name>`) and update each app's `.firebaserc`.
+
+## ⚙️ Environment configuration
+
+There is no shared `.env`. Each app keeps its Firebase client config in generated files (`lib/firebase_options.dart`, `google-services.json`, `GoogleService-Info.plist`), and the admin app reads `USE_EMULATOR` with `--dart-define` for tests. The deploy script needs only a logged-in Firebase CLI with Hosting access. Secrets for CI live in GitHub repository secrets, never in files.
+
+## 💻 Run locally
+
+```bash
+git clone --recurse-submodules https://github.com/vaibhavhariramani/local-bazaar.git
+cd local-bazaar
+# already cloned without submodules?
+git submodule update --init --recursive
+
+cd Multi-Store-Client-App && flutter pub get && flutter run
+```
+
+Run the end-to-end tests against the deployed apps:
+
+```bash
+cd e2e && npm install && npx playwright test
+```
+
+## 🤖 Build for Android
+
+The submodules are the open-source multi-store apps. Local Bazaar's builds apply the Local Bazaar brand from [brands/](brands/) and a private Firebase config at build time:
+
+```bash
+scripts/build-delivery.sh ~/lb-private/delivery appbundle --release   # rider app, com.vaibhav.localbazaar.rider
+```
+
+In CI, run the **Build Local Bazaar Delivery** workflow. It reads the Firebase config and signing key from repository secrets. The customer and admin apps will follow the same pattern.
+
+## 🌐 Run on the web
+
+```bash
+./scripts/deploy-web.sh              # build, smoke-test and deploy all three
+./scripts/deploy-web.sh --build-only # build and smoke-test only
+```
+
+The rider app's web build is for testing and dispatchers: browsers only share location while the tab is in the foreground. See [docs/deployment/WEB.md](docs/deployment/WEB.md).
+
+## 🎨 Branding
+
+The brand green is `#0F9D6C`. Each app's public brand (name, store IDs, colours, icon) is in [brands/](brands/README.md); the open-source apps carry a generic default brand of their own. The landing page styles are in [landing-page/](landing-page/).
+
+## 🤝 Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). Most changes belong in an app's own repository; this repo then bumps the submodule pointer.
 **The clever part:** the three apps never talk to each other. They coordinate only through order documents in Firestore, and the order's `status` field is the whole protocol: the shop moves it to `ready_for_pickup`, a Cloud Function pushes it to riders in range, `acceptDelivery` assigns exactly one rider inside a transaction, and the customer app just listens. Shop scoping (`shopId` on every order, product and bill) is enforced by the shared, tested security rules, so a new client, or a modified one, can't widen what it sees.
 
 ## 🗺️ Roadmap

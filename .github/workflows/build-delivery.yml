@@ -1,0 +1,83 @@
+name: Build Local Bazaar Delivery
+
+# Builds the Local Bazaar-branded rider app: the open-source app from the
+# Multi-Store-Delivery-App submodule + the public brand in brands/delivery +
+# the private config below. Runs only when the owner starts it or pushes a
+# delivery-v* tag; pull requests (including from forks) never see secrets.
+#
+# Repository secrets:
+#   LB_DELIVERY_FIREBASE_OPTIONS_DART   lib/firebase_options.dart for com.vaibhav.localbazaar.rider (required)
+#   LB_DELIVERY_GOOGLE_SERVICES_JSON    android/app/google-services.json (required)
+#   LB_ANDROID_KEYSTORE_BASE64          base64 of the upload keystore (optional)
+#   LB_ANDROID_KEY_PROPERTIES           android/key.properties, with storeFile=upload-keystore.jks (optional)
+# Without the signing secrets the build is debug-signed: fine for testing,
+# rejected by Google Play.
+
+on:
+  workflow_dispatch: {}
+  push:
+    tags: ['delivery-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'vaibhavhariramani/local-bazaar'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+
+      - name: Write private config from secrets
+        env:
+          FIREBASE_OPTIONS_DART: ${{ secrets.LB_DELIVERY_FIREBASE_OPTIONS_DART }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.LB_DELIVERY_GOOGLE_SERVICES_JSON }}
+          KEYSTORE: ${{ secrets.LB_ANDROID_KEYSTORE_BASE64 }}
+          KEY_PROPERTIES: ${{ secrets.LB_ANDROID_KEY_PROPERTIES }}
+        run: |
+          if [ -z "$FIREBASE_OPTIONS_DART" ] || [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Set LB_DELIVERY_FIREBASE_OPTIONS_DART and LB_DELIVERY_GOOGLE_SERVICES_JSON in the repository secrets."
+            exit 1
+          fi
+          cfg="$RUNNER_TEMP/lb-delivery-config"
+          mkdir -p "$cfg"
+          printf '%s' "$FIREBASE_OPTIONS_DART" > "$cfg/firebase_options.dart"
+          printf '%s' "$GOOGLE_SERVICES_JSON" > "$cfg/google-services.json"
+          echo "LB_CONFIG_DIR=$cfg" >> "$GITHUB_ENV"
+          git submodule update --init Multi-Store-Delivery-App
+          if [ -n "$KEYSTORE" ] && [ -n "$KEY_PROPERTIES" ]; then
+            echo "$KEYSTORE" | base64 -d > Multi-Store-Delivery-App/android/app/upload-keystore.jks
+            printf '%s' "$KEY_PROPERTIES" > Multi-Store-Delivery-App/android/key.properties
+          else
+            echo "::warning::No signing secrets: the build is debug-signed."
+          fi
+
+      - name: Build app bundle
+        run: scripts/build-delivery.sh "$LB_CONFIG_DIR" appbundle --release
+
+      - name: Build APK
+        working-directory: Multi-Store-Delivery-App
+        run: flutter build apk --release
+
+      # Artifacts of a public repo can be downloaded by any signed-in GitHub
+      # user. That's acceptable: everything in them ships to users anyway.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-bazaar-delivery-${{ github.ref_name }}
+          path: |
+            Multi-Store-Delivery-App/build/app/outputs/bundle/release/app-release.aab
+            Multi-Store-Delivery-App/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
