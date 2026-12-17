@@ -14,7 +14,7 @@ jobs:
     name: Links and landing page
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check local links in Markdown and HTML
         run: python3 scripts/check-links.py
       - name: Check submodules point at the multi-store repos
