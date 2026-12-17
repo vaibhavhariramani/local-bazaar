@@ -74,7 +74,7 @@ jobs:
 
       # Artifacts of a public repo can be downloaded by any signed-in GitHub
       # user. That's acceptable: everything in them ships to users anyway.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: local-bazaar-delivery-${{ github.ref_name }}
           path: |
